@@ -1,0 +1,27 @@
+.meetings-list {
+    display: grid;
+    gap: 22px;
+}
+
+.meetings-list label {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.meetings-list select {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.error {
+    color: crimson;
+}

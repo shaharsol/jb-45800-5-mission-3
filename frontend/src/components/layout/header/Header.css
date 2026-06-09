@@ -1,0 +1,28 @@
+header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 10px 0 16px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text-h);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+}
+
+nav a.active, nav a:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+}
