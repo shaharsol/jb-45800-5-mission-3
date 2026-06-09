@@ -1,0 +1,101 @@
+.UpdateMeeting {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.UpdateMeeting p {
+  color: var(--muted);
+}
+
+.selectors {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.selectors label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.selectors select {
+  font: inherit;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: var(--surface);
+}
+
+.meeting-editor {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.meeting-editor label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.meeting-editor input,
+.meeting-editor textarea,
+.meeting-editor button {
+  font: inherit;
+}
+
+.meeting-editor input,
+.meeting-editor textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: var(--surface);
+}
+
+.meeting-editor button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  color: #fff;
+  background: var(--accent-strong);
+}
+
+.meeting-editor button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-message {
+  margin: 0;
+  color: var(--text-h);
+}
+
+@media (max-width: 700px) {
+  .selectors {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .UpdateMeeting {
+    gap: 10px;
+  }
+
+  .selectors,
+  .meeting-editor {
+    padding: 10px;
+  }
+}
