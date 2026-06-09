@@ -1,0 +1,6 @@
+.about {
+    max-width: 720px;
+    margin: auto;
+    display: grid;
+    gap: 16px;
+}
