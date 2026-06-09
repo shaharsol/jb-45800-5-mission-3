@@ -1,0 +1,73 @@
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.about-content {
+    background: white;
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-content h1 {
+    color: #2c3e50;
+    font-size: 36px;
+    margin-bottom: 40px;
+    text-align: center;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 20px;
+}
+
+.about-system,
+.about-programmer {
+    margin-bottom: 40px;
+}
+
+.about-system h2,
+.about-programmer h2 {
+    color: #2c3e50;
+    font-size: 24px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.about-content p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.about-content ul {
+    list-style-position: inside;
+    padding-left: 20px;
+}
+
+.about-content li {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    padding-left: 10px;
+}
+
+.about-content strong {
+    color: #2c3e50;
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        padding: 20px;
+    }
+
+    .about-content h1 {
+        font-size: 28px;
+    }
+
+    .about-system h2,
+    .about-programmer h2 {
+        font-size: 20px;
+    }
+}
