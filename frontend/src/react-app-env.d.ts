@@ -1,0 +1,16 @@
+/// <reference types="react-scripts" />
+
+declare module "*.css" {
+  const classes: Record<string, string>;
+  export default classes;
+}
+
+declare module "*.scss" {
+  const classes: Record<string, string>;
+  export default classes;
+}
+
+declare module "*.sass" {
+  const classes: Record<string, string>;
+  export default classes;
+}
