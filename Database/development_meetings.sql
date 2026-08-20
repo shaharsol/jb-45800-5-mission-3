@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS development_meetings;
 USE development_meetings;
 
-CREATE TABLE IF NOT EXISTS groups (
+CREATE TABLE IF NOT EXISTS `groups` (
     group_id INT AUTO_INCREMENT PRIMARY KEY,
     group_name VARCHAR(100) NOT NULL
 );
@@ -13,10 +13,10 @@ CREATE TABLE IF NOT EXISTS meetings (
     end_time DATETIME NOT NULL,
     description TEXT NOT NULL,
     room VARCHAR(100) NOT NULL,
-    FOREIGN KEY (group_id) REFERENCES groups(group_id) ON DELETE CASCADE
+    FOREIGN KEY (group_id) REFERENCES `groups`(group_id) ON DELETE CASCADE
 );
 
-INSERT INTO groups (group_name) VALUES
+INSERT INTO `groups` (group_name) VALUES
 ('Team UI'),
 ('Team Mobile'),
 ('Team React'),
