@@ -1,61 +1,128 @@
-# jb-45800-5-mission-3
+# jb-45800-5-mission-3 — מערכת ניהול פגישות
 
-Meeting management app — React frontend, Node.js/Express backend, MySQL database.
+אפליקציית Full Stack לניהול פגישות קבוצות פיתוח.
 
-## Prerequisites
+| רכיב | טכנולוגיה |
+|------|-----------|
+| Frontend | React + TypeScript |
+| Backend | Node.js + Express + TypeScript |
+| Database | MySQL 8 (Docker) |
 
-- [Node.js](https://nodejs.org/) 18+
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (for MySQL)
+**Repository:** https://github.com/maorsef/jb-45800-5-mission-3
 
-## Quick start (one command)
+---
+
+## דרישות מקדימות (לפני ההרצה)
+
+1. **Node.js** גרסה 18 ומעלה — [nodejs.org](https://nodejs.org/)
+2. **Docker Desktop** — מותקן **ופועל** (חייב להיות Running)
+3. **Git**
+
+---
+
+## הוראות הרצה למרצה — צעד אחר צעד
+
+### 1. הורדת הפרויקט
 
 ```bash
 git clone https://github.com/maorsef/jb-45800-5-mission-3.git
 cd jb-45800-5-mission-3
+```
+
+### 2. התקנת כל התלויות (פעם אחת)
+
+```bash
 npm install
+```
+
+פקודה זו מתקינה אוטומטית גם את תלויות ה-Backend וגם את תלויות ה-Frontend.
+
+### 3. הרצת האפליקציה (פקודה אחת)
+
+```bash
 npm start
 ```
 
-Then open **http://localhost:3000** in your browser.
+**מה קורה אחרי `npm start`?**
 
-The `npm start` command will:
-1. Install backend & frontend dependencies (via `postinstall`)
-2. Create `Backend/.env` from `.env.example` if missing
-3. Start MySQL in Docker with schema + seed data
-4. Start the backend on port **4000**
-5. Start the React dev server on port **3000**
+| שלב | פעולה |
+|-----|--------|
+| 1 | נוצר קובץ `Backend/.env` (אם לא קיים) |
+| 2 | MySQL עולה ב-Docker עם טבלאות ונתוני דוגמה |
+| 3 | Backend עולה על פורט **4000** |
+| 4 | Frontend (React) עולה על פורט **3000** |
 
-## Services
+### 4. פתיחה בדפדפן
 
-| Service  | URL                      |
-|----------|--------------------------|
-| Frontend | http://localhost:3000    |
-| Backend  | http://localhost:4000    |
-| MySQL    | localhost:3306           |
+לאחר שהטרמינל מציג `Compiled successfully`, פתח:
 
-## Other commands
+**http://localhost:3000**
+
+---
+
+## כתובות השירותים
+
+| שירות | כתובת |
+|-------|--------|
+| Frontend (ממשק משתמש) | http://localhost:3000 |
+| Backend (API) | http://localhost:4000 |
+| בדיקת תקינות Backend | http://localhost:4000/health |
+| MySQL | localhost:3306 |
+
+---
+
+## פקודות נוספות
 
 ```bash
-npm run db:down    # Stop MySQL container
-npm run db:reset   # Reset database (deletes all data and re-seeds)
+npm run db:down     # עצירת MySQL
+npm run db:reset    # איפוס מסד הנתונים (מחיקה + יצירה מחדש עם נתוני דוגמה)
 ```
 
-## Project structure
+---
+
+## מבנה הפרויקט
 
 ```
-├── Backend/          # Express + TypeScript API
-├── frontend/         # React + TypeScript UI
-├── Database/         # SQL reference script
-├── docker-compose.yml
-└── package.json      # Root orchestration scripts
+jb-45800-5-mission-3/
+├── Backend/              # API — Express + TypeScript
+├── frontend/             # UI — React + TypeScript
+├── Database/             # script SQL לעיון
+├── docker-compose.yml    # הגדרת MySQL
+├── package.json          # scripts להרצה בפקודה אחת
+└── README.md
 ```
 
-## Troubleshooting
+---
 
-**Port 3306 already in use** — Stop any local MySQL service or change the port mapping in `docker-compose.yml`.
+## פתרון בעיות נפוצות
 
-**Docker not running** — Start Docker Desktop and run `npm start` again.
+### Docker לא פועל
+```
+Error: failed to connect to the docker API
+```
+**פתרון:** הפעל את Docker Desktop, המתן עד שיהיה Running, והרץ שוב `npm start`.
 
-**Empty database on existing Docker volume** — Run `npm run db:reset` to recreate the database with seed data.
+### פורט 3000 או 4000 תפוס
+**פתרון:** סגור תהליכים קודמים (טרמינלים פתוחים עם `npm start`) והרץ שוב.
 
-**Backend connection error** — Wait a few seconds for MySQL to finish starting, then restart with `npm start`.
+### פורט 3306 תפוס (MySQL מקומי)
+**פתרון:** עצור MySQL מקומי, או שנה את הפורט ב-`docker-compose.yml`.
+
+### מסד נתונים ריק / אין קבוצות
+**פתרון:**
+```bash
+npm run db:reset
+npm start
+```
+
+### שגיאת חיבור ל-Backend
+**פתרון:** המתן 10–15 שניות ל-MySQL להיטען, ואז הרץ שוב `npm start`.
+
+---
+
+## בדיקה מהירה שהכל עובד
+
+1. פתח http://localhost:3000 — דף הבית נטען
+2. עבור ל**פגישות** — מופיעות 5 קבוצות ב-dropdown
+3. בחר קבוצה — מוצגות פגישות
+4. http://localhost:4000/health — מחזיר `{ "status": "ok" }`

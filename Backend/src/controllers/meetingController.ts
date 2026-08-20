@@ -17,7 +17,7 @@ export async function getMeetingById(req: Request, res: Response): Promise<void>
         const meeting = await meetingService.getMeetingById(Number(req.params.id));
         if (!meeting) { res.status(404).json({ error: "Meeting not found" }); return; }
         res.json(meeting);
-    } catch (err) {
+    } catch (_err) {
         res.status(500).json({ error: "Failed to fetch meeting" });
     }
 }
@@ -48,7 +48,7 @@ export async function deleteMeeting(req: Request, res: Response): Promise<void> 
         const deleted = await meetingService.deleteMeeting(Number(req.params.id));
         if (!deleted) { res.status(404).json({ error: "Meeting not found" }); return; }
         res.json({ message: "Meeting deleted successfully" });
-    } catch (err) {
+    } catch (_err) {
         res.status(500).json({ error: "Failed to delete meeting" });
     }
 }

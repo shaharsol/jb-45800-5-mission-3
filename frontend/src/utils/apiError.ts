@@ -22,7 +22,7 @@ function translateServerError(message: string): string {
 export function getApiErrorMessage(error: unknown): string {
     if (axios.isAxiosError(error)) {
         if (!error.response) {
-            return "לא ניתן להתחבר לשרת. הפעל את ה-Backend: cd Backend && npm run dev";
+            return "לא ניתן להתחבר לשרת. ודא שהרצת npm start מהתיקייה הראשית של הפרויקט.";
         }
         const data = error.response.data as { error?: string };
         if (data?.error) return translateServerError(data.error);
